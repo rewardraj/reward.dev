@@ -7,9 +7,9 @@ import ArrowLink from "../../atoms/ArrowLink/ArrowLink";
 import Button from "../../atoms/Button/Button";
 import Field from "../../atoms/Field/Field";
 import Reveal from "../../atoms/Reveal/Reveal";
+import Toast from "../../atoms/Toast/Toast";
 import ChoiceGroup from "../../molecules/ChoiceGroup/ChoiceGroup";
 import SectionHeading from "../../molecules/SectionHeading/SectionHeading";
-import SentMessage from "../../molecules/SentMessage/SentMessage";
 import styles from "./Contact.module.scss";
 
 const subjects = ["Partnership", "Investment", "Project collaboration", "Job opportunity", "Other"];
@@ -33,13 +33,9 @@ const Contact = () => {
           <ArrowLink href={profile.links.linkedin}>Connect on LinkedIn</ArrowLink>
         </Reveal>
       </div>
-      <Reveal className={styles.stack}>
+      <Reveal>
         {/* The captcha only appears once someone starts using the form. */}
-        <form
-          className={`${styles.form} ${status === "sent" ? styles.hidden : ""}`}
-          onSubmit={handleSubmit}
-          onFocus={() => setStarted(true)}
-        >
+        <form className={styles.form} onSubmit={handleSubmit} onFocus={() => setStarted(true)}>
           <ChoiceGroup legend="What is it about?" name="subject" options={subjects} />
           <div className={styles.row}>
             <Field label="Your name">
@@ -75,8 +71,8 @@ const Contact = () => {
             </p>
           </div>
         </form>
-        {status === "sent" && <SentMessage />}
       </Reveal>
+      {status === "sent" && <Toast>Message sent. I’ll get back to you soon.</Toast>}
     </section>
   );
 };

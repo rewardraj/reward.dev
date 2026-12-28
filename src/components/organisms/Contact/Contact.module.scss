@@ -16,20 +16,6 @@
   gap: 2rem;
 }
 
-/* The success message takes the form's place, so the page keeps its height. */
-.stack {
-  display: grid;
-  align-items: center;
-
-  > * {
-    grid-area: 1 / 1;
-  }
-}
-
-.hidden {
-  visibility: hidden;
-}
-
 .form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
