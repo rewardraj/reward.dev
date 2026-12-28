@@ -1,0 +1,53 @@
+.group {
+  min-width: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 1rem;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+  }
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  span {
+    display: block;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid #3a3a3a;
+    border-radius: 999px;
+    color: var(--color-text-soft);
+    font-size: 0.9rem;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  label:hover span {
+    border-color: var(--color-text-soft);
+  }
+
+  input:checked + span {
+    border-color: var(--color-text);
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+}

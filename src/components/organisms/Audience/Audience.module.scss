@@ -1,0 +1,15 @@
+.audience {
+  padding: var(--section-space) var(--gutter);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.85rem;
+  margin-top: 4rem;
+
+  @media (max-width: 48rem) {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}

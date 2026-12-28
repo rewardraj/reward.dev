@@ -1,44 +1,41 @@
-# My React TypeScript Portfolio
+# Reward Edoyugbo - Portfolio
 
-This is a modern web application built with React and TypeScript. It showcases reusable components, hooks, and more!
+Entrepreneur and engineer portfolio, built with React, TypeScript, Vite and SCSS modules.
 
-![Project Screenshot](./screenshot.png)
-
-## Features
-
-- **Reusable Components**: The project includes a variety of reusable components in the `src/components` directory
-
-- **Custom Hooks**: The project uses custom hooks to encapsulate logic that is not immediately related to the UI
-
-- **TypeScript**: The project is written in TypeScript, which adds static types to JavaScript and provides a better development experience.
-
-- **Vite**: The project uses Vite for a faster and leaner development experience. Vite provides a faster server start, faster hot module replacement (HMR), and more efficient production bundling.
-
-- **Styling**: The project uses SCSS for styling.
-
-## Getting Started
-
-1. Clone the repository:
-
-```sh
-git clone https://github.com/rewardraj/reward.dev.git
-```
-
-2. Install the dependencies:
+## Getting started
 
 ```sh
 npm install
-```
-
-3. Start the development server:
-
-```sh
 npm run dev
 ```
 
-Contact
-If you have any questions, feel free to open an issue or contact me directly at
+The site runs at http://localhost:3000. To test on a phone on the same Wi-Fi, run `npm run dev:phone` and open the network address it prints.
+
+### Contact form
+
+The form posts to `api/contact.ts`, a Vercel function that checks the Cloudflare Turnstile token and sends the email with EmailJS. `npm run dev` doesn't run functions, so use `npx vercel dev` to test sending. Set these variables in `.env` and in Vercel:
 
 ```
-rewardraj@gmail.com
+VITE_TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+EMAILJS_SERVICE_ID=
+EMAILJS_TEMPLATE_ID=
+EMAILJS_PUBLIC_KEY=
+EMAILJS_PRIVATE_KEY=
 ```
+
+Everything named `VITE_` can end up in the public site, so never give a secret key that prefix.
+
+## Structure
+
+Components follow [Atomic Design](https://atomicdesign.bradfrost.com/):
+
+| Folder | Holds |
+| --- | --- |
+| `src/components/atoms` | Single elements, such as a button or link |
+| `src/components/molecules` | Small groups of atoms, such as an experience card |
+| `src/components/organisms` | Full page sections |
+| `src/pages` | Pages, which put the organisms together |
+| `src/content` | All text and data shown on the site |
+
+To update the site's text, edit `src/content`. Design tokens are in `src/styles/global.scss`.

@@ -1,0 +1,36 @@
+.strip {
+  overflow: hidden;
+  width: min(100%, 75rem);
+  margin-inline: auto;
+  padding-block: 3rem;
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  color: #6f6f6f;
+  font: 700 1.5rem var(--font-display);
+  animation: slide 45s linear infinite;
+
+  ul {
+    display: flex;
+    gap: 4.5rem;
+    padding-right: 4.5rem;
+  }
+
+  li:nth-child(even) {
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}

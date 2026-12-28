@@ -1,0 +1,61 @@
+/* The clip crops the portrait below the band but lets it rise above the top. */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 6rem;
+  padding: 4.5rem var(--gutter);
+  background: radial-gradient(40rem 40rem at 25% 45%, #202226, var(--color-surface) 75%);
+  clip-path: inset(-12rem 0 0);
+
+  @media (max-width: 60rem) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Follows the text while scrolling, then rests on the bottom edge of the band. */
+.portrait {
+  position: sticky;
+  top: min(2rem, 100vh - 50rem);
+  align-self: start;
+  height: 50rem;
+  margin: -11rem 0 -4.5rem -4rem;
+
+  img {
+    width: 36rem;
+    max-width: none;
+    mask-image: linear-gradient(#000 74%, transparent 98%);
+  }
+
+  @media (max-width: 60rem) {
+    position: static;
+    order: 1;
+    height: 28rem;
+    margin: 0 auto -4.5rem;
+
+    img {
+      width: min(100vw - 3rem, 27rem);
+    }
+  }
+}
+
+.content {
+  display: grid;
+  gap: 2.75rem;
+}
+
+.list {
+  display: grid;
+  gap: 1.5rem;
+
+  h3 {
+    font: 400 1.15rem var(--font-body);
+    text-transform: none;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1.5rem;
+  }
+}

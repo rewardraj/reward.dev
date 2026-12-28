@@ -1,0 +1,17 @@
+.word {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition: opacity 0.6s var(--ease-out), translate 0.6s var(--ease-out);
+  transition-delay: calc(var(--i) * 35ms);
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+.visible .word {
+  opacity: 1;
+  translate: none;
+}

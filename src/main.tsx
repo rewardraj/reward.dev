@@ -1,16 +1,15 @@
 import { StrictMode } from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App.tsx";
-import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
-import { recaptchaKey } from "./components/utils/credentials.ts";
-import { ToastProvider } from "./context/ToastContext.tsx";
+import { createRoot } from "react-dom/client";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/700.css";
+import "@fontsource/mrs-saint-delafield/400.css";
+import "./styles/global.scss";
+import Home from "./pages/Home";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ToastProvider>
-      <GoogleReCaptchaProvider reCaptchaKey={recaptchaKey}>
-        <App />
-      </GoogleReCaptchaProvider>
-    </ToastProvider>
+    <Home />
   </StrictMode>
 );

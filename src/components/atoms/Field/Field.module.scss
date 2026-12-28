@@ -1,0 +1,50 @@
+.field {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  transition: color 0.2s;
+
+  &:focus-within {
+    color: var(--color-text);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.7rem 0 0.9rem;
+    border: 0;
+    border-bottom: 1px solid #3a3a3a;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: 400 1.05rem / 1.5 var(--font-body);
+    transition: border-color 0.2s;
+
+    &::placeholder {
+      color: #7a7a7a;
+    }
+
+    &:hover {
+      border-color: var(--color-text-muted);
+    }
+
+    /* The brighter line is the focus indicator. */
+    &:focus {
+      border-color: var(--color-text);
+      outline: none;
+      box-shadow: 0 1px 0 var(--color-text);
+    }
+
+    /* Keeps the browser's autofill from painting the field. */
+    &:autofill {
+      -webkit-text-fill-color: var(--color-text);
+      transition: background-color 99999s;
+    }
+  }
+
+  textarea {
+    min-height: 7.5rem;
+    resize: vertical;
+  }
+}

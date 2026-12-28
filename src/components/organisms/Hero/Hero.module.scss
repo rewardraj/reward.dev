@@ -1,0 +1,135 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(100svh, 46rem);
+  padding-inline: var(--gutter);
+  overflow: hidden;
+
+  /* A soft light behind the portrait keeps the dark suit visible on black. */
+  &::before {
+    position: absolute;
+    top: 12%;
+    left: calc(50% + 14.5rem);
+    width: 52rem;
+    height: 80%;
+    background: radial-gradient(closest-side, #26282d, transparent);
+    translate: -50%;
+    content: "";
+  }
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  max-width: 28rem;
+}
+
+.greeting {
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  animation: rise 0.9s var(--ease-out) both;
+}
+
+/* The name is written out like a signature. */
+.hero h1 {
+  width: max-content;
+  margin: 1rem 0 0.25rem;
+  padding: 0 1rem 1rem 0;
+  font: 400 clamp(3rem, 16vw, 6rem) / 1 var(--font-signature);
+  text-transform: none;
+  white-space: nowrap;
+  animation: sign 1.8s 0.4s ease-in-out both;
+}
+
+.intro {
+  color: var(--color-text-soft);
+  font-size: 0.9rem;
+}
+
+/* The dark suit fades into the page at the bottom, where the photo is cropped. */
+.portrait {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% + 14.5rem);
+  width: auto;
+  max-width: none;
+  height: min(100%, 58rem);
+  margin-bottom: -3rem;
+  translate: -50%;
+  mask-image: linear-gradient(#000 62%, transparent 86%);
+  animation: appear 1.4s var(--ease-out) both;
+}
+
+.social {
+  position: absolute;
+  top: 50%;
+  right: var(--gutter);
+  translate: 0 -50%;
+  animation: rise 0.9s 0.5s var(--ease-out) both;
+
+  ul {
+    flex-direction: column;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes sign {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+
+  to {
+    clip-path: inset(-20% -5% -20% 0);
+  }
+}
+
+@media (max-width: 64rem) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 0;
+    padding-top: 2.5rem;
+  }
+
+  .portrait {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    align-self: center;
+    width: min(82%, 27rem);
+    height: auto;
+    margin-bottom: clamp(-11rem, -30vw, -7rem);
+    translate: none;
+  }
+
+  .hero::before {
+    top: 0;
+    left: 50%;
+    width: 100%;
+    height: 34rem;
+  }
+
+  .copy {
+    width: 100%;
+    max-width: 34rem;
+  }
+
+  .social {
+    top: 3rem;
+    right: 1.5rem;
+    translate: none;
+  }
+}

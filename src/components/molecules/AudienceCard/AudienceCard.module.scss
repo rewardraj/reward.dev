@@ -1,0 +1,26 @@
+.card {
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+
+  h3 {
+    margin: 1.5rem 0 0.4rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+
+  p {
+    color: var(--color-text-soft);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 48rem) {
+    img {
+      aspect-ratio: 4 / 3;
+      object-position: 50% 25%;
+    }
+  }
+}

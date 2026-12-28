@@ -1,0 +1,38 @@
+.experience {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: var(--section-space) var(--gutter);
+
+  @media (max-width: 60rem) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.heading {
+  position: sticky;
+  top: 7.5rem;
+  align-self: start;
+
+  @media (max-width: 60rem) {
+    position: static;
+  }
+}
+
+/* Cards stick one by one, so each new card slides over the last like a deck. */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  li {
+    position: sticky;
+    top: calc(7.5rem + var(--i) * 0.8rem);
+  }
+
+  @media (max-width: 60rem) {
+    li {
+      top: calc(2rem + var(--i) * 0.6rem);
+    }
+  }
+}

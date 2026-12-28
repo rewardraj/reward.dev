@@ -1,0 +1,12 @@
+.vision {
+  display: grid;
+  gap: 2rem;
+  padding: var(--section-space) var(--gutter);
+  background: var(--color-surface);
+
+  > p:last-child {
+    font: 500 clamp(1.75rem, 4.2vw, 3.25rem) / 1.25 var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+}
